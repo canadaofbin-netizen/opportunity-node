@@ -1,0 +1,34 @@
+# OpportunityNode — Open Agentic Hackathon, Research & Student Career Opportunity Radar
+
+> Public open-agentic-web hub & Streamable HTTP MCP server enabling both human students and autonomous AI agents (Mozilla Otari, Claude Code, Cursor, Hermes, Codex, LangGraph, NANDA/A2A, and Open Agentic Web browser networks) to discover, eligibility-check, freshness-audit, and schedule-match 45 verified 2026-2027 UK/London & Global Online hackathons, build workshops, and research grants.
+
+## Agentic Query Interface (`/ask`)
+
+Query OpportunityNode dynamically in natural language with structured Markdown + JSON citations:
+
+```
+GET https://canadaofbin-netizen.github.io/opportunity-node/ask?ask=<question>&goal=<agent_goal>
+```
+
+## Machine-Readable Discovery & Protocol Endpoints
+
+- [Open Agentic Web & NANDA Capability Manifest](https://canadaofbin-netizen.github.io/opportunity-node/.well-known/agent.json): Tools, JSON schemas, auth=none policy, rate limits, and SHA-256 dataset provenance.
+- [A2A Protocol Agent Card](https://canadaofbin-netizen.github.io/opportunity-node/.well-known/agent-card.json): A2A v0.3 skills, transports, and discovery metadata.
+- [Worldwide Agentic Web MVP 0.3 Site Manifest](https://canadaofbin-netizen.github.io/opportunity-node/agent-manifest.json): Browser-executable Neuro SAN network manifest routed via Mozilla Otari (`alibaba/qwen3.8-flash`).
+- [Resolved Neuro SAN Multi-Agent Network](https://canadaofbin-netizen.github.io/opportunity-node/opportunity_node.network.json): Portable 2-agent JSON graph (`opportunity_concierge` + `sprint_commitment_desk`) with deny-by-default `sly_data`.
+- [Streamable HTTP / JSON-RPC 2.0 MCP Server](https://canadaofbin-netizen.github.io/opportunity-node/mcp): Exposes `search_opportunities`, `check_eligibility`, `plan_parallel_schedule`, and `verify_opportunity_freshness`.
+- [Static JSON Catalog](https://canadaofbin-netizen.github.io/opportunity-node/api/opportunities.json): Full 45-record curated dataset (`2026.12.13-v1`, `sha256:ab9636408fc33071f87811df28fbd6933bfc268a64d084e76f4c727b386dc25b`).
+- [Full Corpus for LLMs](https://canadaofbin-netizen.github.io/opportunity-node/llms-full.txt): Complete opportunity catalog + MCP JSON-RPC & Mozilla Otari 30-second integration guide.
+
+## MCP Server Tools (`POST /mcp`)
+
+- `search_opportunities(scope, modality, domain_tags, deadline_before, min_prize_usd, query, free_credits_only)`
+- `check_eligibility(opportunity_id, student_profile_json)`
+- `plan_parallel_schedule(opportunity_ids, blackout_dates, weekly_hours, reference_date)`
+- `verify_opportunity_freshness(opportunity_id)`
+
+## Quick Connect (30 Seconds)
+
+```bash
+claude mcp add --transport http opportunity-node https://canadaofbin-netizen.github.io/opportunity-node/mcp
+```

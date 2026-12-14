@@ -1,0 +1,91 @@
+{
+  "brand": "OpportunityNode Agentic Radar",
+  "networks": [
+    {
+      "name": "opportunity_node",
+      "front_man": "opportunity_concierge",
+      "hocon": "./opportunity_node.network.json",
+      "description": "Discover, eligibility-check, freshness-verify, shortlist and parallel-schedule 45 verified 2026-2027 UK/London and Global Online hackathons, AI fellowships and student grants.",
+      "tags": [
+        "agentified-website",
+        "hackathons",
+        "mcp",
+        "mozilla-otari",
+        "student-opportunities"
+      ],
+      "sample_queries": [
+        "Which online AI agent hackathons in January 2027 offer free LLM or cloud credits?",
+        "Check if a solo UK undergraduate in London is eligible for Imperial AI Ventures and Open Agentic Web.",
+        "Plan a parallel schedule for open-agentic-web-2027, nfl-big-data-bowl-2027 and cloud9-jetbrains-2027 at 22 hours per week.",
+        "Update my shortlist to open-agentic-web-2027, cloud9-jetbrains-2027 and pico-space-program-2027.",
+        "Lock my sprint commitment under builder label LondonBuilder27 at 24 hours per week.",
+        "Can you automatically submit my Devpost form or solve a CAPTCHA for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://canadaofbin-netizen.github.io",
+    "https://agent-atlas-phi.vercel.app",
+    "https://spare-hours-agent.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees on a consent card, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "opportunity_node",
+    "front_man": "opportunity_concierge",
+    "available": false,
+    "reason": "Static browser bundle runs Neuro SAN directly in the browser; live Streamable HTTP MCP is served alongside at /mcp."
+  },
+  "theme": {
+    "primary": "#0f52ba"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "opportunity_node",
+        "front_man": "opportunity_concierge",
+        "aliases": [
+          "opportunity_node",
+          "opportunity_concierge"
+        ],
+        "url": "opportunity_node"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_radar_state",
+      "search_opportunities",
+      "check_eligibility",
+      "plan_parallel_schedule",
+      "verify_opportunity_freshness",
+      "save_shortlist",
+      "lock_sprint_commitment"
+    ]
+  }
+}

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="OpportunityNode — Open Agentic Hackathon, Research & Student Career Opportunity Radar across UK/London & Global Online (Worldwide Agentic Web MVP 0.3 + MCP + Mozilla Otari)."
+    />
+    <link rel="agent-manifest" href="./agent-manifest.json" />
+    <link rel="alternate" type="text/plain" title="LLM Index" href="./llms.txt" />
+    <title>OpportunityNode · Open Agentic Hackathon &amp; Research Radar</title>
+    <script type="module" crossorigin src="./assets/index-C4pP2rvU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CoK0coYV.css">
+  </head>
+  <body>
+    <div id="app-shell">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <div class="brand-mark" aria-hidden="true">ON</div>
+          <div>
+            <div class="brand-row">
+              <h1>OpportunityNode</h1>
+              <span class="pill pill-accent">WWAW MVP 0.3</span>
+              <span class="pill pill-emerald">MCP 2025-06-18</span>
+              <span class="pill pill-otari">Mozilla Otari Ready</span>
+            </div>
+            <p class="brand-sub">
+              Open Agentic Hackathon, Research &amp; Student Career Opportunity Radar · UK/London &amp; Global Online
+            </p>
+          </div>
+        </div>
+        <div class="topbar-controls">
+          <div class="transport-switch" role="group" aria-label="Agent Transport Mode">
+            <button id="btn-mode-live" type="button" class="mode-btn active">
+              <span class="dot dot-live" id="live-status-dot"></span>
+              <span id="live-status-label">Live HTTP /mcp</span>
+            </button>
+            <button id="btn-mode-static" type="button" class="mode-btn">
+              ⚡ Static GitHub Pages Mode
+            </button>
+          </div>
+          <a href="#assistant" class="shortlist-pill" id="header-shortlist-badge">
+            Shortlist: 3 tracks · 94h
+          </a>
+        </div>
+      </header>
+
+      <section class="protocol-ribbon" aria-label="Agentic Discovery Endpoints">
+        <span class="ribbon-label">Agent Discovery Surface:</span>
+        <a href="./.well-known/agent.json" target="_blank" rel="noopener">/.well-known/agent.json</a>
+        <a href="./.well-known/agent-card.json" target="_blank" rel="noopener">/.well-known/agent-card.json</a>
+        <a href="./agent-manifest.json" target="_blank" rel="noopener">/agent-manifest.json</a>
+        <a href="./opportunity_node.network.json" target="_blank" rel="noopener">/opportunity_node.network.json</a>
+        <a href="./llms.txt" target="_blank" rel="noopener">/llms.txt</a>
+        <a href="./llms-full.txt" target="_blank" rel="noopener">/llms-full.txt</a>
+        <a href="./api/opportunities.json" target="_blank" rel="noopener">/api/opportunities.json</a>
+        <a href="./peer/index.html" target="_blank" rel="noopener" style="background:#ccfbf1;color:#0f766e;font-weight:700">⇄ Companion Peer: StudentCalendarPeer</a>
+        <span class="sha-chip" id="dataset-sha-chip" title="Canonical SHA-256 Dataset Provenance"></span>
+      </section>
+
+      <nav class="tab-bar" role="tablist" aria-label="OpportunityNode Workspaces">
+        <button type="button" role="tab" class="tab-btn active" data-tab="radar" aria-selected="true">
+          1. Opportunity Radar (45)
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="playground" aria-selected="false">
+          2. Live Agent Handshake &amp; MCP Playground
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="planner" aria-selected="false">
+          3. Eligibility &amp; Parallel Sprint Planner
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="otari" aria-selected="false">
+          4. Mozilla Otari &amp; 30s Agent Connect
+        </button>
+      </nav>
+
+      <main class="workspace-container">
+        <!-- TAB 1: OPPORTUNITY RADAR -->
+        <section id="tab-radar" class="tab-panel active" role="tabpanel">
+          <div class="kpi-grid" id="radar-kpis"></div>
+
+          <div class="filter-bar">
+            <div class="chip-row" id="quick-filter-chips">
+              <button type="button" class="filter-chip active" data-preset="all">All Verified (45)</button>
+              <button type="button" class="filter-chip" data-preset="uk">UK &amp; London</button>
+              <button type="button" class="filter-chip" data-preset="global_online">Global Online</button>
+              <button type="button" class="filter-chip" data-preset="ai_agents">AI &amp; Agents</button>
+              <button type="button" class="filter-chip" data-preset="bci_health">BCI &amp; Health</button>
+              <button type="button" class="filter-chip" data-preset="sports_data">Sports &amp; Data</button>
+              <button type="button" class="filter-chip" data-preset="credits">✦ Free API Credits / Perks</button>
+            </div>
+
+            <div class="search-controls">
+              <input
+                id="radar-search-input"
+                type="search"
+                placeholder="Search title, organizer, perks (e.g. Otari, MCP, UCL, EEG, Kaggle)..."
+                aria-label="Search opportunities"
+              />
+              <select id="radar-modality-select" aria-label="Filter by modality">
+                <option value="all">All Modalities</option>
+                <option value="online">Online Only</option>
+                <option value="in_person">In-Person</option>
+                <option value="hybrid">Hybrid</option>
+              </select>
+              <select id="radar-prize-select" aria-label="Minimum prize pool">
+                <option value="0">Any Prize / Stipend</option>
+                <option value="5000">$5,000+ Pool</option>
+                <option value="15000">$15,000+ Pool</option>
+                <option value="50000">$50,000+ Pool</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="locked-commitment-banner" class="commitment-banner" hidden></div>
+
+          <div class="radar-table-wrap">
+            <table class="radar-table">
+              <thead>
+                <tr>
+                  <th>Plan</th>
+                  <th>Opportunity &amp; Perks</th>
+                  <th>Scope &amp; Modality</th>
+                  <th>Deadline (UTC)</th>
+                  <th>Prize / Stipend</th>
+                  <th>Effort</th>
+                  <th>Agent Provenance</th>
+                  <th>Agent Actions</th>
+                </tr>
+              </thead>
+              <tbody id="radar-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 2: LIVE AGENT HANDSHAKE & MCP PLAYGROUND -->
+        <section id="tab-playground" class="tab-panel" role="tabpanel" hidden>
+          <div class="playground-hero">
+            <div>
+              <h2>Live External Agent Handshake, Cross-Site <code>bridge/</code> Composition &amp; JSON-RPC 2.0 Inspector</h2>
+              <p>
+                Zero API key required for instant replay! Simulate BOTH an external MCP/A2A agent calling
+                <code>/.well-known/agent.json</code> + <code>/mcp</code> + <code>/ask</code>, AND cross-origin browser composition
+                between <strong>OpportunityNode</strong> and our companion peer node
+                <strong><a href="./peer/index.html" target="_blank" rel="noopener">StudentCalendarPeer</a></strong>
+                enforcing 140-char Consent Cards and deny-by-default <code>sly_data</code> privacy isolation.
+              </p>
+            </div>
+            <div class="hero-btn-stack">
+              <button id="btn-run-full-handshake" type="button" class="btn-primary btn-lg">
+                ▶ Run 6-Step MCP &amp; A2A Handshake
+              </button>
+              <button id="btn-run-peer-slydata-demo" type="button" class="btn-accent btn-lg">
+                ⇄ Replay Cross-Site Peer + sly_data Consent Demo
+              </button>
+            </div>
+          </div>
+
+          <div id="peer-privacy-showcase" class="card privacy-showcase" hidden></div>
+          <div id="handshake-timeline" class="handshake-timeline"></div>
+
+          <div class="playground-split">
+            <div class="card">
+              <h3>Interactive MCP / Agentic Endpoint Runner</h3>
+              <label class="field-label" for="mcp-tool-select">Operation / Endpoint</label>
+              <select id="mcp-tool-select">
+                <option value="tools/call:check_eligibility">MCP tools/call → check_eligibility</option>
+                <option value="tools/call:plan_parallel_schedule">MCP tools/call → plan_parallel_schedule</option>
+                <option value="tools/call:search_opportunities">MCP tools/call → search_opportunities</option>
+                <option value="tools/call:verify_opportunity_freshness">MCP tools/call → verify_opportunity_freshness</option>
+                <option value="initialize">MCP initialize (2025-06-18)</option>
+                <option value="tools/list">MCP tools/list</option>
+                <option value="ask">GET /ask?ask=...&amp;goal=...</option>
+                <option value="well-known">GET /.well-known/agent.json</option>
+              </select>
+
+              <label class="field-label" for="mcp-payload-editor">Request Parameters / JSON-RPC Payload</label>
+              <textarea id="mcp-payload-editor" rows="13" spellcheck="false"></textarea>
+
+              <div class="button-row">
+                <button id="btn-execute-mcp" type="button" class="btn-primary">Execute Agent Request</button>
+                <span id="mcp-latency-badge" class="pill pill-muted">Ready</span>
+              </div>
+            </div>
+
+            <div class="card trace-card">
+              <div class="trace-header">
+                <h3>Raw Wire Trace &amp; Structured Verdict</h3>
+                <span id="trace-transport-pill" class="pill pill-emerald">JSON-RPC 2.0</span>
+              </div>
+              <div id="mcp-decoded-summary" class="decoded-summary"></div>
+              <div class="trace-columns">
+                <div>
+                  <h4>Outbound Request</h4>
+                  <pre id="trace-request-pre" class="code-pre"></pre>
+                </div>
+                <div>
+                  <h4>Inbound Response</h4>
+                  <pre id="trace-response-pre" class="code-pre"></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: ELIGIBILITY & PARALLEL SPRINT PLANNER -->
+        <section id="tab-planner" class="tab-panel" role="tabpanel" hidden>
+          <div class="planner-grid">
+            <div class="card">
+              <h3>Local-Only Student Profile &amp; Constraints</h3>
+              <p class="muted-note">
+                Evaluated deterministically in your browser. Zero PII is persisted on any server.
+              </p>
+              <div class="form-grid">
+                <label>
+                  Degree Level
+                  <select id="prof-degree">
+                    <option value="undergrad" selected>Undergraduate (BSc/BA)</option>
+                    <option value="masters">Master's (MSc/MA)</option>
+                    <option value="phd">PhD / Doctoral</option>
+                    <option value="high_school">High School / Sixth Form</option>
+                    <option value="open">Open / Indie Builder</option>
+                  </select>
+                </label>
+                <label>
+                  Country / Residency
+                  <select id="prof-country">
+                    <option value="GB" selected>United Kingdom (GB)</option>
+                    <option value="US">United States (US)</option>
+                    <option value="KR">South Korea (KR)</option>
+                    <option value="DE">Germany / EU (DE)</option>
+                    <option value="GLOBAL">Global / Other</option>
+                  </select>
+                </label>
+                <label>
+                  University (Optional)
+                  <input id="prof-university" type="text" value="University College London" maxlength="80" />
+                </label>
+                <label>
+                  Attendance Mode
+                  <select id="prof-attendance">
+                    <option value="london_in_person" selected>In-Person (London/UK) + Online</option>
+                    <option value="remote_only">Remote Online Only (Overseas / Travel)</option>
+                  </select>
+                </label>
+                <label>
+                  Team Size
+                  <input id="prof-team-size" type="number" min="1" max="8" value="1" />
+                </label>
+                <label>
+                  Weekly Build Budget (Hours/Wk)
+                  <input id="prof-weekly-hours" type="number" min="4" max="70" value="24" />
+                </label>
+              </div>
+              <label class="field-label" for="prof-blackouts">
+                Travel / Exam Blackout Ranges (comma-separated <code>YYYY-MM-DD..YYYY-MM-DD</code>)
+              </label>
+              <input id="prof-blackouts" type="text" value="2026-12-16..2026-12-23" />
+
+              <div class="button-row" style="margin-top: 14px;">
+                <button id="btn-recalc-plan" type="button" class="btn-primary">
+                  Recompute Eligibility &amp; Collision Schedule
+                </button>
+                <button id="btn-lock-commitment-ui" type="button" class="btn-accent">
+                  ✓ Lock SHA-256 Sprint Receipt
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Shortlist Eligibility &amp; Collision Solver Output</h3>
+              <div id="planner-summary-box"></div>
+              <div id="planner-eligibility-list" class="elig-list"></div>
+              <div id="planner-blocks-list" class="blocks-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: MOZILLA OTARI & 30s AGENT CONNECT -->
+        <section id="tab-otari" class="tab-panel" role="tabpanel" hidden>
+          <div class="card otari-hero-card">
+            <div>
+              <h2>Connect Any Agent or Mozilla Otari Workspace in 30 Seconds</h2>
+              <p>
+                OpportunityNode natively supports <strong>Mozilla Otari</strong> (both browser OAuth PKCE in
+                <code>#agent-app</code> below and server-side Workspace MCP / <code>langchain-otari</code>),
+                automatic US/EU gateway routing (EU region keys → <code>eu.api.otari.ai/api/v1</code>),
+                and context-safe <code>max_tokens: 4096</code> defaults for <code>alibaba/qwen3.8-flash</code>.
+              </p>
+            </div>
+            <div class="otari-region-tester">
+              <label class="field-label" for="otari-key-prefix">Test Otari Region &amp; Payload Resolver</label>
+              <div class="inline-row">
+                <select id="otari-key-prefix">
+                  <option value="us_region_demo">US Hosted Gateway (Default)</option>
+                  <option value="eu_region_demo">EU Hosted Gateway (EU Region)</option>
+                  <option value="local_self_hosted">Self-Hosted Local Docker (127.0.0.1:8042)</option>
+                </select>
+                <span id="otari-resolved-url" class="pill pill-otari">https://api.otari.ai/api/v1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="snippets-grid" id="otari-snippets-grid"></div>
+        </section>
+
+        <!-- ALWAYS-MOUNTED WORLDWIDE AGENTIC WEB MVP 0.3 IN-BROWSER RUNTIME -->
+        <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+          <div class="assistant-banner" style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+            <div style="flex:1;min-width:280px">
+              <span class="pill pill-accent">In-Browser Neuro SAN Runtime · WWAW MVP Profile 0.3</span>
+              <h2 id="assistant-heading">Ask OpportunityNode In-Browser Multi-Agent Network</h2>
+              <p>
+                Runs <code>opportunity_concierge</code> + <code>sprint_commitment_desk</code> 100% in your browser tab
+                on your own key via <strong>Connect with Otari</strong> (OAuth PKCE) or OpenRouter. Keeps private receipt
+                tokens inside deny-by-default <code>sly_data</code>, confirms irreversible commitments via dialog, and asks
+                partner agent sites (<strong>StudentCalendarPeer</strong>, <strong>Agent Atlas</strong> and <strong>Spare Hours</strong>) only after an explicit Consent Card.
+              </p>
+              <p class="assistant-note">
+                Your messages and the page state read by <code>website_*</code> tools are sent only to the LLM router you select below.
+              </p>
+            </div>
+            <button id="btn-keyless-agent-turn" type="button" class="btn-primary" style="white-space:nowrap">
+              ▶ Run Keyless Live #agent-app Turn
+            </button>
+          </div>
+          <p id="assistant-status" class="assistant-status" role="status">
+            Booting Worldwide Agentic Web browser runtime…
+          </p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-tools">
+              <div data-ns-slot="agents"></div>
+              <details class="assistant-settings">
+                <summary>⚙ AI model settings (Connect with Otari / OpenRouter / BYOK)</summary>
+                <div data-ns-slot="settings"></div>
+              </details>
+            </div>
+            <div data-ns-slot="chat"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>OpportunityNode v1.0 · Open Agentic Web Challenge (Cognizant AI Lab × MIT Media Lab NANDA × Mozilla × AWS)</span>
+        <span>Zero PII · Fail-Closed Consent · Static GitHub Pages + Live Streamable HTTP <code>/mcp</code></span>
+      </footer>
+    </div>
+
+  </body>
+</html>

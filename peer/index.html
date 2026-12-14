@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudentCalendarPeer · Privacy-First Schedule &amp; sly_data Vault (Companion Open Agentic Site)</title>
+    <link rel="agent-manifest" href="./agent-manifest.json" />
+    <style>
+      body { font-family: Inter, system-ui, sans-serif; background: #f0fdfa; color: #0f172a; margin: 0; padding: 24px; }
+      .wrap { max-width: 1040px; margin: 0 auto; }
+      .hero { background: linear-gradient(135deg, #0f766e, #115e59); color: #fff; padding: 20px 24px; border-radius: 12px; }
+      .hero h1 { margin: 0 0 6px; font-size: 1.4rem; }
+      .badge { display: inline-block; background: rgba(255,255,255,0.18); padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; margin-right: 6px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+      .card { background: #fff; border: 1px solid #ccfbf1; border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+      .card h2, .card h3 { margin-top: 0; }
+      .sealed { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 10px 12px; border-radius: 8px; font-size: 0.83rem; }
+      .shared { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 10px 12px; border-radius: 8px; font-size: 0.83rem; margin-top: 8px; }
+      #agent-app { --ns-primary: #0f766e; --ns-accent: #0f766e; --ns-bg: #ffffff; --ns-msgbg: #f0fdfa; --ns-fg: #0f172a; --ns-border: #cbd5e1; margin-top: 12px; }
+      #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 420px; }
+      @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div>
+          <span class="badge">Companion Open Agentic Website #2</span>
+          <span class="badge">WWAW MVP Profile 0.3</span>
+          <span class="badge">Deny-by-Default sly_data</span>
+        </div>
+        <h1>StudentCalendarPeer — Personal Schedule &amp; Privacy Vault</h1>
+        <p id="peer-summary" style="margin:4px 0 0;color:#ccfbf1;font-size:0.9rem"></p>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h3>◆ Sealed Private Context (<code>sly_data</code> Firewall)</h3>
+          <div class="sealed">
+            <strong>NEVER leaves this browser origin (<code>to_downstream.sly_data: false</code>):</strong>
+            <ul style="margin:6px 0 0;padding-left:18px">
+              <li><code>visa_document_ref</code>: <strong>[SEALED IN LOCAL VAULT]</strong></li>
+              <li><code>exact_cumulative_gpa</code>: <strong>[SEALED IN LOCAL VAULT]</strong></li>
+              <li><code>private_calendar_notes</code>: <strong>[SEALED IN LOCAL VAULT]</strong></li>
+              <li><code>byok_router_api_key</code>: <strong>[NEVER SENT TO PEER SITES]</strong></li>
+            </ul>
+          </div>
+          <div class="shared">
+            <strong>Shared via <code>bridge/bridge-actions.js</code> (Read-Only):</strong>
+            <ul style="margin:6px 0 0;padding-left:18px">
+              <li><code>check_window_availability(start_date, end_date, required_hours)</code> → YES/NO + net free hours</li>
+              <li><code>get_calendar_state()</code> → coarse degree level + country code + blackout date spans</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>◆ Coarse Blackout Windows &amp; Held Sprint Blocks</h3>
+          <h4 style="margin:6px 0">Blackout Ranges</h4>
+          <ul id="peer-blackouts" style="font-size:0.85rem"></ul>
+          <h4 style="margin:10px 0 6px">Held Sprint Blocks</h4>
+          <ul id="peer-holds" style="font-size:0.85rem"></ul>
+          <p style="font-size:0.82rem;margin-top:12px">
+            Linked Peer Network: <a href="../index.html">OpportunityNode Radar</a> (<code>opportunity_node</code>)
+          </p>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top:16px">
+        <h2>Ask StudentCalendarPeer Assistant (<code>calendar_steward</code>)</h2>
+        <p id="assistant-status" style="font-size:0.83rem;color:#0f766e;font-weight:600">Connecting browser runtime…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="agents"></div>
+          <details style="margin:8px 0;padding:8px;border:1px solid #cbd5e1;border-radius:8px">
+            <summary style="cursor:pointer;font-weight:700;font-size:0.85rem">⚙ AI model settings (Connect with Otari / BYOK)</summary>
+            <div data-ns-slot="settings"></div>
+          </details>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
