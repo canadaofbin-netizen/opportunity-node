@@ -1,0 +1,174 @@
+{
+  "schema_version": "open-agentic-web-agent/1.0",
+  "wwaw_mvp_profile": "0.3",
+  "name": "OpportunityNode",
+  "slug": "opportunity_node",
+  "version": "1.0.0",
+  "description": "Open Agentic Hackathon, Research & Student Career Opportunity Radar across UK/London & Global Online. Provides browser-executed Neuro SAN multi-agent networks, Mozilla Otari BYOK gateway routing, Streamable HTTP MCP tools, /ask natural-language citations, and /llms.txt.",
+  "url": "https://canadaofbin-netizen.github.io/opportunity-node/",
+  "endpoints": {
+    "agent_manifest": "https://canadaofbin-netizen.github.io/opportunity-node/agent-manifest.json",
+    "agent_network_hocon_json": "https://canadaofbin-netizen.github.io/opportunity-node/opportunity_node.network.json",
+    "agent_network_peer_url": "https://canadaofbin-netizen.github.io/opportunity-node/opportunity_node",
+    "action_bridge": "https://canadaofbin-netizen.github.io/opportunity-node/bridge/action-bridge.html",
+    "a2a_agent_card": "https://canadaofbin-netizen.github.io/opportunity-node/.well-known/agent-card.json",
+    "mcp_streamable_http": "https://canadaofbin-netizen.github.io/opportunity-node/mcp",
+    "agentic_ask": "https://canadaofbin-netizen.github.io/opportunity-node/ask?ask={question}&goal={agent_goal}",
+    "llms_txt": "https://canadaofbin-netizen.github.io/opportunity-node/llms.txt",
+    "llms_full_txt": "https://canadaofbin-netizen.github.io/opportunity-node/llms-full.txt",
+    "opportunities_api": "https://canadaofbin-netizen.github.io/opportunity-node/api/opportunities.json",
+    "otari_snippets_api": "https://canadaofbin-netizen.github.io/opportunity-node/api/otari/snippets"
+  },
+  "authentication": {
+    "public_read": true,
+    "schemes": [
+      "none"
+    ],
+    "browser_inference": "Mozilla Otari OAuth PKCE / BYOK (visitor key stays in browser, never sent to host)"
+  },
+  "rate_limits": {
+    "public_read_rpm": 120,
+    "mcp_jsonrpc_rpm": 60,
+    "ask_endpoint_rpm": 60,
+    "burst": 20
+  },
+  "capabilities": {
+    "streaming": true,
+    "mcp_protocol_version": "2025-06-18",
+    "a2a_discovery": true,
+    "wwaw_browser_runtime": true,
+    "cross_origin_action_bridge": true,
+    "otari_gateway_compatible": true,
+    "deny_by_default_sly_data": true,
+    "static_github_pages_fallback": true
+  },
+  "tools": [
+    {
+      "name": "search_opportunities",
+      "description": "Search and filter 45+ verified 2026-2027 global/UK/online hackathons, AI fellowships, university build workshops, and student research grants.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "description": "Geographic scope: 'global_online', 'uk_london', 'university_research', 'europe', 'apac_kr_online', 'uk', or 'all'."
+          },
+          "modality": {
+            "type": "string",
+            "description": "Participation mode: 'online', 'in_person', 'hybrid', or 'all'."
+          },
+          "domain_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Domain filters e.g. ['ai_agents', 'mcp', 'bci_neurotech', 'sports_analytics', 'spatial_xr', 'open_source', 'health_bio']."
+          },
+          "deadline_before": {
+            "type": "string",
+            "description": "ISO-8601 UTC cutoff timestamp or YYYY-MM-DD date (e.g. '2027-02-01')."
+          },
+          "min_prize_usd": {
+            "type": "number",
+            "description": "Minimum cash/stipend pool in USD."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional free-text keyword search."
+          },
+          "free_credits_only": {
+            "type": "boolean",
+            "description": "When true, return only opportunities offering free API, LLM, GPU, or cloud credits."
+          }
+        }
+      }
+    },
+    {
+      "name": "check_eligibility",
+      "description": "Deterministically check whether a student or builder profile satisfies an opportunity's degree level, country/UK university rules, in-person attendance, team-size, and hardware rules.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "opportunity_id",
+          "student_profile_json"
+        ],
+        "properties": {
+          "opportunity_id": {
+            "type": "string",
+            "description": "Exact opportunity ID from search_opportunities (e.g. 'open-agentic-web-2027')."
+          },
+          "student_profile_json": {
+            "type": "string",
+            "description": "JSON string encoding student profile: {\"degree_level\":\"undergrad\",\"is_student\":true,\"country\":\"GB\",\"uk_university\":true,\"university\":\"University College London\",\"can_attend_in_person\":true,\"remote_only\":false,\"team_size\":1,\"age\":20}"
+          }
+        }
+      }
+    },
+    {
+      "name": "plan_parallel_schedule",
+      "description": "Detect deadline collisions, flag travel blackout conflicts with in-person events, verify weekly hour capacity, and generate staggered 3-phase execution blocks.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "opportunity_ids"
+        ],
+        "properties": {
+          "opportunity_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of opportunity IDs to execute in parallel."
+          },
+          "blackout_dates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "ISO dates or 'YYYY-MM-DD..YYYY-MM-DD' travel/exam blackout ranges."
+          },
+          "weekly_hours": {
+            "type": "number",
+            "description": "Available build hours per week (default 20)."
+          },
+          "reference_date": {
+            "type": "string",
+            "description": "Planning start date YYYY-MM-DD (default '2026-12-14')."
+          }
+        }
+      }
+    },
+    {
+      "name": "verify_opportunity_freshness",
+      "description": "Return verification timestamp, official URL, bot-gate/CAPTCHA warnings, free API credit/perk breakdown, and canonical SHA-256 record digest.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "opportunity_id"
+        ],
+        "properties": {
+          "opportunity_id": {
+            "type": "string",
+            "description": "Exact opportunity ID to audit."
+          }
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "dataset_version": "2026.12.13-v1",
+    "verified_at": "2026-12-13T22:00:00Z",
+    "total_opportunities": 45,
+    "dataset_sha256": "ab9636408fc33071f87811df28fbd6933bfc268a64d084e76f4c727b386dc25b",
+    "pii_sanitized": true,
+    "captcha_policy": "fail_closed_human_handoff_only",
+    "license": "MIT"
+  },
+  "nanda_agent_facts": {
+    "registry_target": "https://nandaindex.org/",
+    "agent_id": "nanda:opportunity-node.open-agentic-web.2027",
+    "jurisdiction": "UK / Global Open Web",
+    "verification_method": "SHA-256 deterministic artifact digest",
+    "artifact_sha256": "ab9636408fc33071f87811df28fbd6933bfc268a64d084e76f4c727b386dc25b"
+  }
+}

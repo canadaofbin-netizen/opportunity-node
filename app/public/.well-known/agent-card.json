@@ -1,0 +1,113 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "OpportunityNode",
+  "description": "Open Agentic Web & MCP Hub for discovering, eligibility-checking, freshness-auditing, and parallel-scheduling 45+ verified UK/London & Global Online hackathons, AI fellowships, and student grants.",
+  "url": "https://canadaofbin-netizen.github.io/opportunity-node/",
+  "preferredTransport": "MCP-Streamable-HTTP",
+  "additionalInterfaces": [
+    {
+      "transport": "MCP-JSONRPC-HTTP",
+      "url": "https://canadaofbin-netizen.github.io/opportunity-node/mcp"
+    },
+    {
+      "transport": "WWAW-NeuroSAN-Browser-Network",
+      "url": "https://canadaofbin-netizen.github.io/opportunity-node/opportunity_node"
+    },
+    {
+      "transport": "Agentic-Ask-GET",
+      "url": "https://canadaofbin-netizen.github.io/opportunity-node/ask"
+    }
+  ],
+  "provider": {
+    "organization": "OpportunityNode Open Agentic Web Project",
+    "url": "https://canadaofbin-netizen.github.io/opportunity-node/"
+  },
+  "version": "1.0.0",
+  "documentationUrl": "https://canadaofbin-netizen.github.io/opportunity-node/llms.txt",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "authentication": {
+    "schemes": [
+      "none"
+    ],
+    "credentials": "Public read requires zero authentication."
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "opportunity-discovery",
+      "name": "Verified Hackathon & Grant Discovery",
+      "description": "Filter 45+ 2026-2027 global/UK hackathons, society build sprints, and fellowships by scope, modality, prize, and free API credits.",
+      "tags": [
+        "hackathons",
+        "grants",
+        "uk-london",
+        "ai-agents",
+        "credits"
+      ],
+      "examples": [
+        "Find online AI agent hackathons in January 2027 offering free LLM credits.",
+        "List London in-person university hackathons and BCI/neurotech competitions."
+      ]
+    },
+    {
+      "id": "eligibility-verification",
+      "name": "Deterministic Student Eligibility Audit",
+      "description": "Evaluate degree level, UK/institution rules, team size, visa/in-person rules, and hardware needs without leaking private student PII.",
+      "tags": [
+        "eligibility",
+        "privacy",
+        "students",
+        "visa"
+      ],
+      "examples": [
+        "Check if a solo UK undergraduate can enter Imperial AI Ventures or Open Agentic Web."
+      ]
+    },
+    {
+      "id": "parallel-sprint-scheduling",
+      "name": "Deadline Collision & Blackout Schedule Solver",
+      "description": "Detect 72h deadline clusters, travel blackout conflicts, and compute staggered 3-phase execution blocks.",
+      "tags": [
+        "scheduling",
+        "collision-solver",
+        "planning"
+      ],
+      "examples": [
+        "Plan parallel execution for NFL BDB, Open Agentic Web, and Cloud9 with Dec 16-Jan 10 travel blackout."
+      ]
+    },
+    {
+      "id": "freshness-and-provenance",
+      "name": "Freshness, Bot-Gate & SHA-256 Provenance Check",
+      "description": "Verify last-checked timestamp, bot-gate warnings, API credit perks, and SHA-256 record hashes.",
+      "tags": [
+        "provenance",
+        "sha256",
+        "bot-gates",
+        "perks"
+      ],
+      "examples": [
+        "Verify freshness and perks for open-agentic-web-2027."
+      ]
+    }
+  ],
+  "rateLimits": {
+    "publicReadRpm": 120,
+    "mcpRpm": 60
+  },
+  "provenance": {
+    "datasetVersion": "2026.12.13-v1",
+    "datasetSha256": "ab9636408fc33071f87811df28fbd6933bfc268a64d084e76f4c727b386dc25b"
+  }
+}

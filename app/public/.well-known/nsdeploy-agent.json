@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "opportunity_node",
+  "front_man": "opportunity_concierge",
+  "available": false,
+  "reason": "Static browser bundle runs Neuro SAN directly in the browser; live Streamable HTTP MCP is served alongside at /mcp."
+}

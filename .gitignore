@@ -1,0 +1,29 @@
+# Dependencies, Build Outputs & Virtual Environments
+node_modules/
+app/dist/
+dist/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets & Local Credentials (NEVER COMMIT)
+.env
+.env.*
+*.pem
+*.key
+api_key
+*secret*
+*credential*
+
+# Reference external spec clones, onboarding notes & large doc dumps
+SPEC_AND_DOCS.md
+agentic-web-spec/
+otari_docs_full.md
+otari_docs_index.md
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log

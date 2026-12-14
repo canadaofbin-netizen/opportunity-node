@@ -1,0 +1,22 @@
+{
+  "name": "opportunity-node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OpportunityNode — Open Agentic Hackathon, Research & Student Career Opportunity Radar (Open Agentic Web MVP 0.3 + MCP + Mozilla Otari)",
+  "scripts": {
+    "generate": "PYTHONPATH=. python3 scripts/generate_static_artifacts.py",
+    "build:network": "node ../agentic-web-spec/skills/agentify-website/scripts/build_network.mjs public/opportunity_node.hocon --manifest public/agent-manifest.json",
+    "check:network": "node ../agentic-web-spec/skills/agentify-website/scripts/build_network.mjs public/opportunity_node.hocon --manifest public/agent-manifest.json --check",
+    "dev": "vite --host 127.0.0.1 --port 18202",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 18202",
+    "test": "vitest run",
+    "test:wwaw": "node --test \"tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

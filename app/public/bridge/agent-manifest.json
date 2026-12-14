@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "opportunity_node"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

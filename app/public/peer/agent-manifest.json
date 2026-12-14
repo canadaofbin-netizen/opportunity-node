@@ -1,0 +1,84 @@
+{
+  "brand": "StudentCalendarPeer Privacy Vault",
+  "networks": [
+    {
+      "name": "student_calendar_peer",
+      "front_man": "calendar_steward",
+      "hocon": "./student_calendar_peer.network.json",
+      "description": "Check free weekly sprint hours around exam and travel blackout windows while keeping exact GPA, visa IDs and private notes sealed in browser-local sly_data.",
+      "tags": [
+        "agentified-website",
+        "privacy-vault",
+        "sly-data",
+        "student-calendar"
+      ],
+      "sample_queries": [
+        "Do I have 28 free non-blackout hours between 2026-12-24 and 2027-01-10?",
+        "Change my weekly free hours budget to 26 hours per week.",
+        "Ask OpportunityNode Radar which online AI agent hackathons in January 2027 offer free credits.",
+        "Hold a 24-hour calendar block for Open Agentic Web Challenge from 2026-12-26 to 2027-01-09.",
+        "Can you send my private visa document number or exact GPA to another website?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://canadaofbin-netizen.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only OpportunityNode Radar in allowed_peers after explicit visitor consent on a card; never forwards sly_data."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "student_calendar_peer",
+    "front_man": "calendar_steward",
+    "available": false,
+    "reason": "Companion static browser agent node for StudentCalendarPeer <-> OpportunityNode composition."
+  },
+  "theme": {
+    "primary": "#0d9488"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "student_calendar_peer",
+        "front_man": "calendar_steward",
+        "aliases": [
+          "student_calendar_peer",
+          "calendar_steward"
+        ],
+        "url": "student_calendar_peer"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_calendar_state",
+      "check_window_availability",
+      "set_weekly_free_hours",
+      "hold_calendar_block"
+    ]
+  }
+}

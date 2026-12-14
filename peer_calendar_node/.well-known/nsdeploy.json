@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "student_calendar_peer",
+      "front_man": "calendar_steward",
+      "aliases": [
+        "student_calendar_peer",
+        "calendar_steward"
+      ],
+      "url": "student_calendar_peer"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
